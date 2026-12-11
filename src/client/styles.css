@@ -1,3 +1,4 @@
+/* Look: Rose Pearl. Picked because: I liked it. */
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
@@ -42,25 +43,25 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: #fff9fc;
+  --foreground: #382334;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.45 0.18 277);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: #692b50;
+  --primary-foreground: #ffffff;
   --secondary: oklch(0.965 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.965 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: #6e5064;
   --accent: oklch(0.965 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.45 0.18 277);
+  --ring: #692b50;
   --radius: 0.625rem;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -69,12 +70,12 @@
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.45 0.18 277);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-primary: #692b50;
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: oklch(0.965 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.45 0.18 277);
+  --sidebar-ring: #692b50;
 }
 
 @layer base {
@@ -83,8 +84,18 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
   }
+  h1, h2, h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+}
+
+.rose-pearl-sign-in-heading {
+  border: 1px solid #bc8ca5;
+  border-radius: 8rem 8rem 0 0;
+  padding: 1rem 0.75rem 0.75rem;
+  text-align: center;
 }
 
 /* The salon footer (about + hours) is for customers; the owner sees the same on the dashboard. */
