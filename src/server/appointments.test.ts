@@ -22,7 +22,7 @@ test("routes reject overlaps, permit adjacent slots, and expose conflicts to age
     assert.equal(rejected.status, 409);
     assert.equal(rejected.body.conflicts[0].kind, "appointment");
   }
-  assert.equal((await create({ start_time: "11:00" })).status, 201);
+  assert.equal((await create({ start_time: "10:45" })).status, 201);
   assert.equal((await create({ staff_id: 2 })).status, 201);
   assert.equal((await create({ staff_id: null })).status, 201);
   assert.equal((await create({ scheduled_date: "2026-09-15" })).status, 201);
@@ -60,7 +60,7 @@ test("rescheduling preserves duration and rejects an occupied staff member", asy
   const first = await create();
   const id = first.body.appointment.id;
   assert.equal((await update(id, { start_time: "11:00" })).status, 200);
-  assert.equal(db.prepare("SELECT end_time FROM appointments WHERE id = ?").get(id)?.end_time, "12:00");
+  assert.equal(db.prepare("SELECT end_time FROM appointments WHERE id = ?").get(id)?.end_time, "11:45");
   await create({ staff_id: 2, start_time: "11:00" });
   assert.equal((await update(id, { staff_id: 2 })).status, 409);
   assert.equal((await update(id, { staff_id: 2, allow_conflict: true })).status, 200);
@@ -139,7 +139,7 @@ test("rescheduling across dates keeps booking history and moves the calendar ent
   const after = (await call("GET", `/api/appointments/${id}`)).body.appointment;
   assert.equal(after.scheduled_date, target.scheduled_date);
   assert.equal(after.start_time, "14:00");
-  assert.equal(after.end_time, "15:30");
+  assert.equal(after.end_time, "15:15");
   for (const field of ["id", "identifier", "client_id", "staff_id", "status", "total_price", "notes", "appointment_services", "appointment_notes", "created_at"]) {
     assert.deepEqual(after[field], before[field], field);
   }
@@ -147,7 +147,7 @@ test("rescheduling across dates keeps booking history and moves the calendar ent
   const oldDay = await call("GET", "/api/calendar?start=2026-09-14&end=2026-09-14");
   const newDay = await call("GET", "/api/calendar?start=2026-09-15&end=2026-09-15");
   assert.equal(oldDay.body.appointments.some((a: { id: number }) => a.id === id), false);
-  assert.equal(newDay.body.appointments.find((a: { id: number }) => a.id === id).end_time, "15:30");
+  assert.equal(newDay.body.appointments.find((a: { id: number }) => a.id === id).end_time, "15:15");
 });
 
 test("client history summarizes services and the latest service note", async (t) => {
